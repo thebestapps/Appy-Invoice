@@ -1,0 +1,51 @@
+<ion-header [translucent]="true" color="tertiary">
+  <ion-toolbar color="tertiary">
+    <ion-buttons slot="start" >
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>{{ 'Invoice Detail' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+<div class="new-invo">
+  <ion-button expand="block" color="tertiary" (click)="openCart(null)" #cart>NEW INVOICE</ion-button>
+</div>
+  <div class="text1-align">
+
+</div>
+<div class="text-align">
+  <ion-text  >
+
+    <h3> Main Contact:{{contractId}} </h3>
+  </ion-text>
+</div>
+
+  <ion-list>
+
+    <ion-card *ngFor="let p of products" aria-setsize="medium">
+
+
+      <ion-grid>
+        <ion-row>
+          <ion-col> <h5>Order</h5>
+            <p>{{p.orderId}}</p></ion-col>
+          <ion-col>
+            <h5>eName</h5>
+            <p>{{p.eName}}</p>
+          </ion-col>
+          <ion-col>
+            <h5>aName</h5>
+            <p>{{p.aName}}</p>
+          </ion-col>
+
+        </ion-row>
+      </ion-grid>
+
+<div class="button-align">
+  <ion-button expand="block"color="success"(click)="openCart(p,true)"#cart>DETAIL</ion-button>
+  <ion-button expand="block"color="tertiary" (click)="openCart(p)" #cart>EDIT</ion-button>
+</div>
+    </ion-card>
+  </ion-list>
+</ion-content>

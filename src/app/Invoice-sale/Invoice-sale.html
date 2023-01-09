@@ -1,0 +1,638 @@
+<ion-header [translucent]="true" color="white">
+  <ion-toolbar color="white">
+    <ion-title style="color:#220afa ;justify-content:center ; display: flex;"
+      class="justify-content-center color-#220afa">{{ 'Sales Invoices' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <ion-grid>
+    <ion-row>
+     
+      <ion-col class="colBorder" size="3">
+        <ion-label>Customer</ion-label>
+        <ion-select class="ion-select" interface="action-sheet" placeholder="Select Costomer"
+              style="font-size:12px; font-weight: lighter;">
+              <ion-select-option value="apples">any 1</ion-select-option>
+              <ion-select-option value="oranges">any 2</ion-select-option>
+              <ion-select-option value="bananas">any 3</ion-select-option>
+         </ion-select>
+         
+      </ion-col>
+      <ion-col class="colBorder" size="3">
+        <ion-label>Store</ion-label>
+        <ion-select class="ion-select" interface="action-sheet" placeholder="Select Store"
+              style="font-size:12px; font-weight: lighter;">
+              <ion-select-option value="apples">any 1</ion-select-option>
+              <ion-select-option value="oranges">any 2</ion-select-option>
+              <ion-select-option value="bananas">any 3</ion-select-option>
+            </ion-select>
+      </ion-col>
+    
+      <ion-col  class="colBorder" size="3">
+        <ion-label>Currency</ion-label>
+        
+          <ion-select class="ion-select" interface="action-sheet" placeholder="Select Currency "
+            style="font-size:12px; font-weight: lighter;">
+            <ion-select-option value="apples">any 1</ion-select-option>
+            <ion-select-option value="oranges">any 2</ion-select-option>
+            <ion-select-option value="bananas">any 3</ion-select-option>
+          </ion-select>
+
+      </ion-col>
+      <ion-col  class="colBorder" size="2">
+        <ion-label>Date</ion-label>
+        <ion-datetime-button datetime="datetime"></ion-datetime-button>
+        <ion-modal [keepContentsMounted]="true">
+          <ng-template>
+            <ion-datetime id="datetime"   presentation="date"
+            ></ion-datetime>
+          </ng-template>
+        </ion-modal>
+      </ion-col>
+    </ion-row>
+   
+    <ion-row>
+      <ion-col  class="colBorder" size="3">
+        <ion-label>Invoice #</ion-label>
+        <ion-input type="text" ></ion-input>
+      </ion-col>
+      <ion-col class="colBorder" size="3">
+        <ion-label>Doc #</ion-label>
+        <ion-input type="text" ></ion-input>
+         
+      </ion-col>
+      <ion-col class="colBorder" size="5">
+        <ion-label>Notes</ion-label>
+        <ion-input type="textarea" ></ion-input>
+      </ion-col>
+    
+    </ion-row>
+  </ion-grid>
+
+
+
+
+
+
+  <ion-grid class="ion-text-center mr-3 ml-3" >
+
+
+
+    <ion-row class="header-row">
+
+      <ion-col size="1">
+        <ion-text>#</ion-text>
+      </ion-col>
+
+      <ion-col size="2">
+        <ion-text>Item</ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>Unit</ion-text>
+      </ion-col>
+      <ion-col size="1">
+        <ion-text> Qty</ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>Price</ion-text>
+      </ion-col>
+
+      <ion-col size="2">
+        <ion-text>Discount</ion-text>
+
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>Total</ion-text>
+      </ion-col>
+      <ion-col size="2">
+        <ion-text>VAT</ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>Net Value</ion-text>
+      </ion-col>
+    </ion-row>
+
+
+    <ion-row>
+      <ion-col size="1">
+        <ion-text>
+          1
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          E123
+        </ion-text>
+
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          MOBILE
+        </ion-text>
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          PCS
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          34
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          8899.0
+        </ion-text>
+
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          14%
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          345.87
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          990000
+        </ion-text>
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          14%
+        </ion-text>
+
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          23456789
+        </ion-text>
+
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          2345678
+        </ion-text>
+
+      </ion-col>
+
+
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="1">
+        <ion-text>
+          1
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          E123
+        </ion-text>
+
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          MOBILE
+        </ion-text>
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          PCS
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          34
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          8899.0
+        </ion-text>
+
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          14%
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          345.87
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          990000
+        </ion-text>
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          14%
+        </ion-text>
+
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          23456789
+        </ion-text>
+
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          2345678
+        </ion-text>
+
+      </ion-col>
+
+
+    </ion-row>
+    <ion-row>
+      <ion-col size="1">
+        <ion-text>
+          1
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          E123
+        </ion-text>
+
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          MOBILE
+        </ion-text>
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          PCS
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          34
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          8899.0
+        </ion-text>
+
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          14%
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          345.87
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          990000
+        </ion-text>
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          14%
+        </ion-text>
+
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          23456789
+        </ion-text>
+
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          2345678
+        </ion-text>
+
+      </ion-col>
+
+
+    </ion-row>
+    <ion-row>
+      <ion-col size="1">
+        <ion-text>
+          1
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          E123
+        </ion-text>
+
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          MOBILE
+        </ion-text>
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          PCS
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          34
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          8899.0
+        </ion-text>
+
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          14%
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          345.87
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          990000
+        </ion-text>
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          14%
+        </ion-text>
+
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          23456789
+        </ion-text>
+
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          2345678
+        </ion-text>
+
+      </ion-col>
+
+
+    </ion-row>
+    <ion-row>
+      <ion-col size="1">
+        <ion-text>
+          1
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          E123
+        </ion-text>
+
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          MOBILE
+        </ion-text>
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          PCS
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          34
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          8899.0
+        </ion-text>
+
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          14%
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          345.87
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          990000
+        </ion-text>
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          14%
+        </ion-text>
+
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          23456789
+        </ion-text>
+
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          2345678
+        </ion-text>
+
+      </ion-col>
+
+
+    </ion-row>
+    <ion-row>
+      <ion-col size="1">
+        <ion-text>
+          1
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          E123
+        </ion-text>
+
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          MOBILE
+        </ion-text>
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          PCS
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          34
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          8899.0
+        </ion-text>
+
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          14%
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          345.87
+        </ion-text>
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          990000
+        </ion-text>
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          14%
+        </ion-text>
+
+      </ion-col>
+
+      <ion-col size="1">
+        <ion-text>
+          23456789
+        </ion-text>
+
+      </ion-col>
+      <ion-col size="1">
+        <ion-text>
+          2345678
+        </ion-text>
+
+      </ion-col>
+
+
+    </ion-row>
+
+  </ion-grid>
+
+
+
+  <ion-grid class=" mr-3 ml-3 " >
+
+    <ion-row class="colBorder">
+      <ion-col size="2">
+        <ion-button  color="success">Total</ion-button>
+      </ion-col>
+
+      <ion-col size="2">
+        <ion-label>Total</ion-label>
+
+        <ion-input>12345</ion-input>
+      </ion-col>
+      <ion-col size="2">
+        <ion-label>Vat</ion-label>
+        <ion-input>12345</ion-input>
+      </ion-col>
+      <ion-col size="2">
+        <ion-label>Vat</ion-label>
+        <ion-input>12345</ion-input>
+      </ion-col>
+      <ion-col size="4">
+        <ion-label>Net Value</ion-label>
+        <ion-input>12345</ion-input>
+      </ion-col>
+    </ion-row>
+
+
+  </ion-grid>
+  <ion-grid class=" mr-3 ml-3 " >
+
+    <ion-row class="colBorder">
+      <ion-col size="2">
+        <ion-button  color="success">Payments</ion-button>
+      </ion-col>
+
+      <ion-col size="2">
+        <ion-label>Cash</ion-label>
+
+        <ion-input></ion-input>
+      </ion-col>
+
+      <ion-col size="2">
+        <ion-label>Visa</ion-label>
+        <ion-input></ion-input>
+      </ion-col>
+      <ion-col size="2">
+        <ion-label>Network</ion-label>
+        <ion-input>12345</ion-input>
+      </ion-col>
+      <ion-col size="4">
+        <ion-label>Reset</ion-label>
+        <ion-input></ion-input>
+      </ion-col>
+    </ion-row>
+
+
+  </ion-grid>
+</ion-content>

@@ -1,0 +1,90 @@
+<ion-content class="mx-auto">
+  <form [formGroup]="productForm">
+    <div class="row no-gutters mx-1">
+      <div class="col-12 col-sm-12 col-md-3 p-1">
+        <dx-text-box formControlName="itemNo" [disabled]="true"
+          [placeholder]="'productModule'+'.'+'product' | translate"></dx-text-box>
+      </div>
+      <div class="col-12 col-sm-12 col-md-3 p-1">
+        <dx-text-box formControlName="serialNo" [placeholder]="'productModule'+'.'+'serial' | translate"></dx-text-box>
+      </div>
+      <div class="col-12 col-sm-12 col-md-3 p-1">
+        <dx-text-area [minHeight]="30" [autoResizeEnabled]="true" formControlName="aName"
+          [placeholder]="'productModule'+'.'+'arabicName' | translate"></dx-text-area>
+      </div>
+      <div class="col-12 col-sm-12 col-md-3 p-1">
+        <dx-text-area [minHeight]="30" [autoResizeEnabled]="true" formControlName="eName"
+          [placeholder]="'productModule'+'.'+'englishName' | translate"></dx-text-area>
+      </div>
+      <div class="col-12 col-sm-12 col-md-3 p-1">
+        <dx-text-box formControlName="lblBarCodeSearch"
+          [placeholder]="'productModule'+'.'+'searchBarcode' | translate"></dx-text-box>
+      </div>
+      <div class="col-12 col-sm-12 col-md-3 p-1">
+        <dx-select-box formControlName="unitNo_defaultSell"
+          [placeholder]="'productModule'+'.'+'defaultSaleUnit' | translate"
+          [items]="['peice'| translate,'bar'| translate]"></dx-select-box>
+      </div>
+      <div class="col-12 col-sm-12 col-md-3 p-1">
+        <dx-text-box formControlName="barcodeFormat"
+          [placeholder]="'productModule'+'.'+'barcodeFormat' | translate"></dx-text-box>
+      </div>
+      <div class="col-12 col-sm-12 col-md-3 p-1">
+        <dx-text-box formControlName="barCode" [placeholder]="'productModule'+'.'+'barcode' | translate"></dx-text-box>
+      </div>
+      <div class="col-12 col-sm-12 col-md-3 p-1">
+        <dx-number-box formControlName="taxPurchaseAmount"
+          [placeholder]="'productModule'+'.'+'taxPurchaseAmount' | translate"></dx-number-box>
+      </div>
+      <div class="col-12 col-sm-12 col-md-3 p-1">
+        <dx-number-box formControlName="taxPurchasePercent"
+          [placeholder]="'productModule'+'.'+'taxPurchasePercent' | translate"></dx-number-box>
+      </div>
+      <div class="col-12 col-sm-12 col-md-3 p-1">
+        <dx-number-box formControlName="taxPercent"
+          [placeholder]="'productModule'+'.'+'tax' | translate"></dx-number-box>
+      </div>
+      <div class="col-12 col-sm-12 col-md-3 p-1">
+        <dx-number-box formControlName="discount"
+          [placeholder]="'productModule'+'.'+'discount' | translate"></dx-number-box>
+      </div>
+      <div class="col-12 col-sm-12 col-md-3 p-1">
+        <dx-number-box formControlName="discount_Percentage"
+          [placeholder]="'productModule'+'.'+'discount%' | translate"></dx-number-box>
+      </div>
+      <div class="col-12 col-sm-12 col-md-3 p-1">
+        <dx-number-box formControlName="sellPrice1"
+          [placeholder]="'productModule'+'.'+'salePrice1' | translate"></dx-number-box>
+      </div>
+      <div class="col-12 col-sm-12 col-md-3 p-1">
+        <dx-number-box formControlName="sellPrice2"
+          [placeholder]="'productModule'+'.'+'salePrice2' | translate"></dx-number-box>
+      </div>
+      <div class="col-12 col-sm-12 col-md-3 p-1">
+        <dx-number-box formControlName="sellPrice3"
+          [placeholder]="'productModule'+'.'+'salePrice3' | translate"></dx-number-box>
+      </div>
+      <div class="col-12 col-sm-12 col-md-3 p-1">
+        <dx-number-box formControlName="sellPrice4"
+          [placeholder]="'productModule'+'.'+'salePrice4' | translate"></dx-number-box>
+      </div>
+      <div class="col-12 col-sm-12 col-md-3 m-1 d-flex justify-content-between align-items-center">
+        <span>{{'productModule'+'.'+'usePruchaseTax' | translate}}</span>
+        <dx-check-box formControlName="tax_isUseSeparateFieldsForTax"></dx-check-box>
+      </div>
+
+    </div>
+  </form>
+</ion-content>
+<ion-footer [translucent]="true">
+  <ion-toolbar>
+    <div class="d-flex justify-content-between flex-shrink-0 col-12 col-sm-12 col-md-3 m-1 w-100">
+      <dx-button stylingMode="contained" [text]="'cancel' | translate" [routerLink]="['/product/productList']"
+        type="danger" [width]="120">
+      </dx-button>
+      <dx-button stylingMode="contained" (onClick)="saveProductData()" class="mx-2" type="submit"
+        [text]="'submit' | translate" type="default" [width]="120">
+      </dx-button>
+    </div>
+  </ion-toolbar>
+</ion-footer>

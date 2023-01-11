@@ -1,0 +1,53 @@
+<div class="d-flex flex-column h-100 overflow-hidden">
+  <ion-card class="flex-shrink-0">
+    <ion-card-header class="header-bg p-2">
+      <ion-card-subtitle class="text-light">Filter</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="py-2 d-flex justify-content-between">
+        <dx-text-box [placeholder]="'purchaseInvoice'+'.'+'from' | translate"></dx-text-box>
+        <dx-text-box [placeholder]="'purchaseInvoice'+'.'+'to' | translate"></dx-text-box>
+      </div>
+      <div class="py-2">
+        <dx-text-box [placeholder]="'purchaseInvoice'+'.'+'customer' | translate"></dx-text-box>
+      </div>
+    </ion-card-content>
+  </ion-card>
+  <ion-card class="h-100 overflow-hidden">
+    <ion-grid class="d-flex flex-column h-100 overflow-auto p-0">
+      <ion-row class="sticky-header">
+        <ion-col class="d-flex justify-content-between header-bg ">
+          <span class="text-light">
+            Invoices
+          </span>
+          <fa-icon icon="plus" class="plus-sign text-light" (click)="navigateToInvoiceForm()"></fa-icon>
+        </ion-col>
+      </ion-row>
+      <ion-row *ngFor="let invoice of invoiceListData">
+        <ion-col>
+          <div>
+            {{ invoice.orderNo }}
+          </div>
+          <div class="product-name">
+            {{ invoice.eName }}
+          </div>
+        </ion-col>
+        <ion-col>
+          {{ invoice.barCode }}
+        </ion-col>
+        <ion-col>
+          {{ invoice.itemNo }}
+        </ion-col>
+        <ion-col class="text-end pe-4">
+          <div class="text-danger">
+            {{ invoice.orderNo }}
+          </div>
+        </ion-col>
+      </ion-row>
+      <ion-row class="text-danger d-flex justify-content-center align-items-center"
+        *ngIf="!invoiceListData || invoiceListData?.length==0">
+        No Records Found
+      </ion-row>
+    </ion-grid>
+  </ion-card>
+</div>

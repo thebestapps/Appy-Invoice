@@ -1,0 +1,36 @@
+export interface ClientVendor {
+    clientVendorNo: number;
+    typeOfClientOrVendor: string;
+    userNumber: number;
+    eName: string;
+    aName: string;
+    eDescription: string;
+    aDescription: string;
+    VATID: number;
+    mainContract1: string;
+    mainContract2: string;
+    mainContract3: string;
+    mainContract4: string;
+    accountNo: number;
+    IDCard: number;
+    address: string;
+    warnMaxBalance: number;
+    warnMinBalance: number;
+    maxBalanceAllowed: number;
+    minBalanceAllowed: number;
+    note: string;
+    discountPercentage: number;
+    appartmentNum: number;
+    street_Eng: string;
+    street_Arb: string;
+    district_Eng: string;
+    district_Arabic: string;
+    city_Eng: string;
+    city_Arb: string;
+    country_Eng: string;
+    country_Arb: string;
+    POBoxAdditionalNum: number;
+    POBox: number;
+    secondBusinessID: string;
+    secondBusinessIDType: string;
+}

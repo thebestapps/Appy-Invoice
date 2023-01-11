@@ -1,0 +1,27 @@
+* {
+    color: #7f7f7f;
+}
+
+.text-color-item {
+    color: #fff;
+}
+
+.header-bg {
+    background-color: #649ffb;
+}
+
+.product-name {
+    color: #649ffb;
+}
+
+.sticky-header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 9;
+    right: 0;
+}
+
+.plus-sign {
+    cursor: pointer;
+}

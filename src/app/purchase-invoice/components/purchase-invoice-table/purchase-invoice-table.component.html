@@ -1,0 +1,63 @@
+<ion-content>
+    <ion-card class="h-100 overflow-hidden">
+        <div class="d-flex justify-content-between header-bg p-2">
+            <span class="text-light">Items</span>
+            <fa-icon icon="plus" class="plus-sign text-light"
+                [routerLink]="'/purchase-invoice/detail-invoice'"></fa-icon>
+        </div>
+        <ion-grid class="d-flex flex-column h-100 overflow-auto p-0">
+            <ion-row class="sticky-header">
+                <ion-col>
+                    <div>
+                        {{ 'purchaseInvoice'+'.'+'itemCode' | translate }}
+                    </div>
+                    <div>
+                        {{ 'purchaseInvoice'+'.'+'itemName' | translate }}
+                    </div>
+                </ion-col>
+                <ion-col>
+                    {{ 'purchaseInvoice'+'.'+'qty' | translate }}
+                </ion-col>
+                <ion-col>
+                    {{ 'purchaseInvoice'+'.'+'unit' | translate }}
+                </ion-col>
+                <ion-col class="text-end pe-4">
+                    <div>
+                        {{ 'purchaseInvoice'+'.'+'price' | translate }}
+                    </div>
+                    <span class="bg-danger text-light">
+                        Del
+                    </span>
+                </ion-col>
+            </ion-row>
+            <ion-row *ngFor="let invoice of invoiceListData">
+                <ion-col>
+                    <div>
+                        {{ invoice.orderNo }}
+                    </div>
+                    <div>
+                        {{ invoice.eName }}
+                    </div>
+                </ion-col>
+                <ion-col>
+                    {{ invoice.barCode }}
+                </ion-col>
+                <ion-col>
+                    {{ invoice.itemNo }}
+                </ion-col>
+                <ion-col class="text-end pe-4">
+                    <div>
+                        {{ invoice.orderNo }}
+                    </div>
+                    <div>
+                        <fa-icon class="text-danger" icon="trash"></fa-icon>
+                    </div>
+                </ion-col>
+            </ion-row>
+            <ion-row class="text-danger d-flex justify-content-center align-items-center"
+                *ngIf="!invoiceListData || invoiceListData?.length==0">
+                No Records Found
+            </ion-row>
+        </ion-grid>
+    </ion-card>
+</ion-content>

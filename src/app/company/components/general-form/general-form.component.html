@@ -1,0 +1,35 @@
+<ion-content>
+  <ion-grid>
+    <ion-row [formGroup]="generalOne">
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-number-box formControlName="businessRegistrationNo"
+          [placeholder]="'companyModule'+'.'+'businessRegistrationNumber' | translate"></dx-number-box>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-number-box formControlName="companyNo"
+          [placeholder]="'companyModule'+'.'+'companyNumber' | translate"></dx-number-box>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-text-box formControlName="aName" [placeholder]="'companyModule'+'.'+'arabicName' | translate"></dx-text-box>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-text-box formControlName="eName"
+          [placeholder]="'companyModule'+'.'+'englishName' | translate"></dx-text-box>
+      </ion-col>
+      <ion-col class="d-flex flex-column justify-content-between" size="6" size-xs='12' size-sm="12" size-md="6"
+        size-lg="6">
+        <div class="mb-2">
+          <dx-number-box formControlName="telephone1"
+            [placeholder]="'companyModule'+'.'+'telephone1' | translate"></dx-number-box>
+        </div>
+        <div>
+          <dx-date-box formControlName="dateOfEstablishment" type="date"></dx-date-box>
+        </div>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-text-area [height]="90" formControlName="address"
+          [placeholder]="'companyModule'+'.'+'address' | translate"></dx-text-area>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

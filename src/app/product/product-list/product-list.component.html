@@ -1,0 +1,47 @@
+<ion-content>
+  <div class="p-2 d-flex justify-content-end w-100">
+    <dx-button stylingMode="contained" type="submit" [text]="'productModule'+'.'+'addNewProduct' | translate"
+      [routerLink]="['/product/productForm']" type="default">
+    </dx-button>
+  </div>
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        {{ 'productModule'+'.'+'productId' | translate }}
+      </ion-col>
+      <ion-col>
+        {{ 'productModule'+'.'+'arabicName' | translate }}
+      </ion-col>
+      <ion-col>
+        {{ 'productModule'+'.'+'englishName' | translate }}
+      </ion-col>
+      <ion-col>
+        {{ 'productModule'+'.'+'sellPrice' | translate }}
+      </ion-col>
+      <ion-col>
+        {{ 'productModule'+'.'+'action' | translate }}
+      </ion-col>
+    </ion-row>
+    <ion-row *ngFor="let product of productList">
+      <ion-col>{{product.itemNo}}</ion-col>
+      <ion-col>{{product.aName}}</ion-col>
+      <ion-col>{{product.eName}}</ion-col>
+      <ion-col>{{product.sellPrice1}}</ion-col>
+      <ion-col class="d-flex justify-content-between">
+        <span class="text-primary" (click)="onEdit(product.itemNo)">
+          <fa-icon icon="edit"></fa-icon>
+        </span>
+        <span class="text-danger" (click)="deleteProduct(product.itemNo)">
+          <fa-icon icon="trash"></fa-icon>
+        </span>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col class="w-100">
+        <h6 class="text-center p-4" *ngIf="!productList?.length">
+          {{ 'productModule'+'.'+'noRecordsFound' | translate }}
+        </h6>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

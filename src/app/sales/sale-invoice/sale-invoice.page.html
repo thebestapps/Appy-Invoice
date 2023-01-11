@@ -1,0 +1,184 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Sales Invoice</ion-title>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- ! Header grid -->
+  <dx-form [formGroup]="salesInvoiceForm" labelMode="static" [colCount]="2">
+    <dxi-item itemType="group">
+      <dxi-item dataField="Date" editorType="dxDateBox"></dxi-item>
+
+      <dxi-item style="margin-top: 5px;" dataField="Customer">
+        <dx-select-box placeholder="Customer" [items]="['Gautam','Jay']"></dx-select-box>
+      </dxi-item>
+
+      <dxi-item style="margin-top: 5px;" dataField="Store">
+        <dx-select-box placeholder="Store" [items]="['Store 1','Store 2', 'Store 3']"></dx-select-box>
+      </dxi-item>
+
+      <dxi-item itemType="group" [colCount]="2">
+
+        <dxi-item style="margin-top: 5px;" dataField="Currency">
+          <dx-select-box placeholder="Currency" [items]="['USD','INR']"></dx-select-box>
+        </dxi-item>
+
+        <dxi-item dataField="Rate"></dxi-item>
+
+      </dxi-item>
+
+    </dxi-item>
+    <dxi-item itemType="group">
+      <dxi-item dataField="Invoice #"></dxi-item>
+      <dxi-item dataField="Doc. #"></dxi-item>
+      <dxi-item>
+        <dx-text-area placeholder="Notes" [height]="90">
+        </dx-text-area>
+      </dxi-item>
+
+      
+    </dxi-item>
+  </dx-form>
+
+
+
+  <dx-data-grid
+  style="margin-top: 20px;"
+  
+  [dataSource]="data"
+  keyExpr="id"
+  [showBorders]="true"
+  [columnAutoWidth]="true"
+>
+<dxi-column dataField="id"> </dxi-column>
+<dxi-column caption="Item" dataField="Item">
+  <dxi-column
+  caption="Model"
+  dataField="Model"
+  
+>
+</dxi-column>
+<dxi-column caption="Name" dataField="Name" >
+
+</dxi-column>
+</dxi-column>
+<dxi-column dataField="Unit"> </dxi-column>
+<dxi-column dataField="Qty"> </dxi-column>
+<dxi-column dataField="Price"> </dxi-column>
+<dxi-column dataField="Discount"> </dxi-column>
+<dxi-column dataField="VAT"> </dxi-column>
+<dxi-column dataField="Net Value"> </dxi-column>
+
+
+
+
+  <dxo-scrolling rowRenderingMode="virtual"> </dxo-scrolling>
+  <dxo-paging [pageSize]="10"> </dxo-paging>
+  <dxo-pager
+    [visible]="true"
+    [allowedPageSizes]="allowedPageSizes"
+    [displayMode]="displayMode"
+    [showPageSizeSelector]="showPageSizeSelector"
+    [showInfo]="showInfo"
+    [showNavigationButtons]="showNavButtons"
+  >
+  </dxo-pager>
+</dx-data-grid>
+
+
+
+
+
+
+<ion-grid class=" mr-3 ml-3 " style="margin-top: 20px;">
+
+  <ion-row class="colBorder">
+    <ion-col size="2">
+      <div style="
+     margin: 0;
+  position: absolute;
+  top: 50%;
+  -ms-transform: translateY(-50%);
+  transform: translateY(-50%);
+  text-align: center;">
+      <b >
+        Total
+      </b>
+     </div>
+    </ion-col>
+
+    <ion-col size="2">
+      <ion-label>Total</ion-label>
+
+      <ion-input style="background: rgb(242, 242, 242); border-radius: 10px;"  value="12345"></ion-input>
+
+    </ion-col>
+    <ion-col size="2">
+      <ion-label>Vat</ion-label>
+      <ion-input style="background: rgb(242, 242, 242); border-radius: 10px;"  value="12345"></ion-input>
+
+    </ion-col>
+    <ion-col size="2">
+      <ion-label>Vat</ion-label>
+      <ion-input style="background: rgb(242, 242, 242); border-radius: 10px;"  value="12345"></ion-input>
+    </ion-col>
+    <ion-col size="4">
+      <ion-label>Net Value</ion-label>
+      <ion-input style="background: rgb(242, 242, 242); border-radius: 10px;"  value="12345"></ion-input>
+
+    </ion-col>
+  </ion-row>
+
+
+</ion-grid>
+
+
+<ion-grid class=" mr-3 ml-3 " >
+
+  <ion-row class="colBorder">
+    <ion-col size="2">
+     <div style="
+     margin: 0;
+  position: absolute;
+  top: 50%;
+  -ms-transform: translateY(-50%);
+  transform: translateY(-50%);
+  text-align: center;">
+      <b >
+        Payments
+      </b>
+     </div>
+    </ion-col>
+
+    <ion-col size="2">
+      <ion-label>Cash</ion-label>
+
+      <ion-input style="background: rgb(242, 242, 242); border-radius: 10px;"  value=""></ion-input>
+
+    </ion-col>
+
+    <ion-col size="2">
+      <ion-label>Visa</ion-label>
+      <ion-input style="background: rgb(242, 242, 242); border-radius: 10px;"  value=""></ion-input>
+
+    </ion-col>
+    <ion-col size="2">
+      <ion-label>Network</ion-label>
+      <ion-input style="background: rgb(242, 242, 242); border-radius: 10px;"  value="12345"></ion-input>
+
+    </ion-col>
+    <ion-col size="4">
+      <ion-label>Rest Value</ion-label>
+      <ion-input style="background: rgb(242, 242, 242); border-radius: 10px;"  value=""></ion-input>
+
+    </ion-col>
+  </ion-row>
+
+
+</ion-grid>
+</ion-content>

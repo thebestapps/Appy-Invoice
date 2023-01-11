@@ -1,0 +1,47 @@
+<ion-content>
+  <ion-grid>
+    <form [formGroup]="generalTwo">
+      <ion-row>
+        <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+          <dx-number-box formControlName="telephone2"
+            [placeholder]="'companyModule'+'.'+'telephone2' | translate"></dx-number-box>
+        </ion-col>
+        <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+          <dx-text-box formControlName="officialEName"
+            [placeholder]="'companyModule'+'.'+'officialNameInEnglish' | translate"></dx-text-box>
+        </ion-col>
+        <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+          <dx-text-box formControlName="officialAName"
+            [placeholder]="'companyModule'+'.'+'officialNameInArabic' | translate"></dx-text-box>
+        </ion-col>
+        <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+          <dx-text-box formControlName="eLocation"
+            [placeholder]="'companyModule'+'.'+'englishLocation' | translate"></dx-text-box>
+        </ion-col>
+        <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+          <dx-text-box formControlName="aLocation"
+            [placeholder]="'companyModule'+'.'+'arabicLocation' | translate"></dx-text-box>
+        </ion-col>
+        <ion-col size="6" class="d-flex justify-content-between align-items-center" size-xs='12' size-sm="12"
+          size-md="6" size-lg="6">
+          <div>
+            <dx-check-box class="mx-1" formControlName="isIncludeBranchName"></dx-check-box>
+            <span>{{'companyModule'+'.'+'includeBranchName' | translate}}</span>
+          </div>
+          <div>
+            <dx-check-box class="mx-1" formControlName="isShowHeaderInfoInReports"></dx-check-box>
+            <span>{{'companyModule'+'.'+'showHeaderInfoReports' | translate}}</span>
+          </div>
+        </ion-col>
+        <ion-col size="12" size-xs='12' size-sm="12" size-md="12" size-lg="12">
+          <dx-text-area [height]="90" formControlName="purpose"
+            [placeholder]="'companyModule'+'.'+'target' | translate"></dx-text-area>
+        </ion-col>
+        <ion-col size="12" size-xs='12' size-sm="12" size-md="12" size-lg="12">
+          <dx-text-area [height]="90" formControlName="note"
+            [placeholder]="'companyModule'+'.'+'note' | translate"></dx-text-area>
+        </ion-col>
+      </ion-row>
+    </form>
+  </ion-grid>
+</ion-content>

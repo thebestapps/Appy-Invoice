@@ -1,0 +1,28 @@
+<!-- <ion-content> -->
+<dx-tab-panel [formGroup]="companyForm" class="h-100" [swipeEnabled]="true" [animationEnabled]="true"
+  [(selectedIndex)]="selectedTabIndex">
+  <dxi-item title="General 1" icon="floppy">
+    <app-general-form (generalForm)="getGeneralOneValue($event)" formControlName="generalOne"></app-general-form>
+  </dxi-item>
+  <dxi-item title="General 2" icon="comment">
+    <app-general-form-two (getGeneralTwoValue)="getGeneralTwoValue($event)" formControlName="generalTwo">
+    </app-general-form-two>
+  </dxi-item>
+  <dxi-item title="GAZT Information" icon="isnotblank">
+    <app-gazt-information (getGAZTInfoValue)="getGeneralGAZTInfoValue($event)"
+      formControlName="gaztInformation"></app-gazt-information>
+  </dxi-item>
+</dx-tab-panel>
+<ion-footer [translucent]="true">
+  <ion-toolbar>
+    <div class="d-flex justify-content-between mx-1">
+      <dx-button stylingMode="contained" (onClick)="previousTab(selectedTabIndex)"
+        [disabled]="selectedTabIndex==0?true:false" [text]="'previous' | translate" type="success" [width]="120">
+      </dx-button>
+      <dx-button stylingMode="contained" (onClick)="nextOrSubmitForm(selectedTabIndex)"
+        [text]="(selectedTabIndex==2?'submit':'next') | translate" type="default" [width]="120">
+      </dx-button>
+    </div>
+  </ion-toolbar>
+</ion-footer>
+<!-- </ion-content> -->

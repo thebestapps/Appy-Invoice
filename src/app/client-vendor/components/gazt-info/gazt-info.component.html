@@ -1,0 +1,45 @@
+<ion-grid>
+  <ion-row [formGroup]="gaztInfo">
+    <ion-col size="12" size-xs='12' size-sm="12" size-md="12" size-lg="12">
+      <dx-number-box formControlName="appartmentNum" [placeholder]="'clientVendor'+'.'+'buildingNo' | translate"></dx-number-box>
+    </ion-col>
+    <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-text-box formControlName="street_Eng"  [placeholder]="'clientVendor'+'.'+'streetNameEng' | translate"></dx-text-box>
+    </ion-col>
+    <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-text-box formControlName="street_Arb"  [placeholder]="'clientVendor'+'.'+'streetNameArabic' | translate"></dx-text-box>
+    </ion-col>
+    <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-text-box formControlName="district_Eng" [placeholder]="'clientVendor'+'.'+'distEng' | translate"></dx-text-box>
+    </ion-col>
+    <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-text-box formControlName="district_Arabic" [placeholder]="'clientVendor'+'.'+'distArabic' | translate"></dx-text-box>
+    </ion-col>
+    <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-text-box formControlName="city_Eng" [placeholder]="'clientVendor'+'.'+'cityEng' | translate"></dx-text-box>
+    </ion-col>
+    <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-text-box formControlName="city_Arb" [placeholder]="'clientVendor'+'.'+'cityArabic' | translate"></dx-text-box>
+    </ion-col>
+    <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-text-box formControlName="country_Eng" [placeholder]="'clientVendor'+'.'+'countryEng' | translate"></dx-text-box>
+    </ion-col>
+    <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-text-box formControlName="country_Arb" [placeholder]="'clientVendor'+'.'+'countryArabic' | translate"></dx-text-box>
+    </ion-col>
+    <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-number-box formControlName="POBoxAdditionalNum" [placeholder]="'clientVendor'+'.'+'additionalNo' | translate"></dx-number-box>
+    </ion-col>
+    <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-text-box formControlName="POBox" [placeholder]="'clientVendor'+'.'+'postalCode' | translate"></dx-text-box>
+    </ion-col>
+    <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-text-box formControlName="secondBusinessID"  [placeholder]="'clientVendor'+'.'+'secondBusinessId' | translate"></dx-text-box>
+    </ion-col>
+    <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-select-box formControlName="secondBusinessIDType" [placeholder]="'clientVendor'+'.'+'secondBusinessIdType' | translate"
+        [items]="['Peice','Bar']"></dx-select-box>
+    </ion-col>
+  
+  </ion-row>
+</ion-grid>

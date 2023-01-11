@@ -1,0 +1,41 @@
+<ion-grid>
+  <ion-row [formGroup]="generalForm">
+    <ion-col size="12" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-text-box formControlName="mainContract2" [placeholder]="'clientVendor'+'.'+'contract2' | translate"></dx-text-box>
+    </ion-col>
+    <ion-col size="12" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-text-box formControlName="mainContract1" [placeholder]="'clientVendor'+'.'+'contract1' | translate"></dx-text-box>
+    </ion-col>
+    <ion-col size="12" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-text-box formControlName="mainContract4"[placeholder]="'clientVendor'+'.'+'contract4' | translate"></dx-text-box>
+    </ion-col>
+    <ion-col size="12" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-text-box formControlName="mainContract3" [placeholder]="'clientVendor'+'.'+'contract3' | translate"></dx-text-box>
+    </ion-col>
+    <ion-col size="12" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-number-box formControlName="accountNo" [placeholder]="'clientVendor'+'.'+'glacc' | translate"></dx-number-box>
+    </ion-col>
+    <ion-col size="12" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-number-box formControlName="IDCard" [placeholder]="'clientVendor'+'.'+'idCard' | translate"></dx-number-box>
+    </ion-col>
+    <ion-col size="12" size-xs='12' size-sm="12" size-md="12" size-lg="12">
+      <dx-text-area [height]="90" formControlName="address" [placeholder]="'clientVendor'+'.'+'address' | translate"></dx-text-area>
+    </ion-col>
+    <ion-col size="12" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-text-box formControlName="warnMaxBalance" [placeholder]="'clientVendor'+'.'+'warnOnBalReachMax' | translate"></dx-text-box>
+    </ion-col>
+    <ion-col size="12" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-text-box formControlName="warnMinBalance"  [placeholder]="'clientVendor'+'.'+'warnOnBalReachLow' | translate"></dx-text-box>
+    </ion-col>
+    <ion-col size="12" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-text-box formControlName="maxBalanceAllowed" [placeholder]="'clientVendor'+'.'+'maxCreditAllowed' | translate"></dx-text-box>
+    </ion-col>
+    <ion-col size="12" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-text-box formControlName="minBalanceAllowed" [placeholder]="'clientVendor'+'.'+'minBalAllowed' | translate"></dx-text-box>
+    </ion-col>
+    <ion-col size="12" size-xs='12' size-sm="12" size-md="12" size-lg="12">
+      <dx-text-area [height]="90" formControlName="note" [placeholder]="'clientVendor'+'.'+'note' | translate"></dx-text-area>
+    </ion-col>
+
+  </ion-row>
+</ion-grid>

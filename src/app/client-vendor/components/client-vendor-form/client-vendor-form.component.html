@@ -1,0 +1,60 @@
+<!-- <ion-content> class="overflow-hidden flex-grow-1" -->
+<ion-content [formGroup]="clientVendorForm">
+  <div class="d-flex justify-content-end p-2">
+    <dx-button stylingMode="contained" [disabled]="totalCount ? false :true" (onClick)="showDetails()"
+      [text]="(!isDetailShown?'goToRecords':'addNew') | translate" type="success" [width]="150">
+    </dx-button>
+  </div>
+  <app-basic-form (basicFormInitialValue)="getBasicInitialValue($event)" formControlName="basicForm"></app-basic-form>
+  <dx-tab-panel [swipeEnabled]="true" [animationEnabled]="true" [(selectedIndex)]="selectedTabIndex">
+    <dxi-item title="general" icon="floppy">
+      <app-general (generalFormInitialValue)="getGeneralInitialValue($event)" formControlName="general"></app-general>
+    </dxi-item>
+    <dxi-item title="Options" icon="floppy">
+      <app-options (optionsFormInitialValue)="getOptionsInitialValue($event)" formControlName="options"></app-options>
+    </dxi-item>
+    <dxi-item title="Balance" icon="floppy">
+      <app-balance></app-balance>
+    </dxi-item>
+    <dxi-item title="GAZT Information" icon="floppy">
+      <app-gazt-info (gaztFormInitialValue)="getGaztInitialValue($event)"
+        formControlName="gaztInformation"></app-gazt-info>
+    </dxi-item>
+  </dx-tab-panel>
+  <div class="d-flex justify-content-between p-2 stick-bottom">
+    <dx-button stylingMode="contained" (onClick)="previousTab(selectedTabIndex)"
+      [disabled]="selectedTabIndex==0?true:false" [text]="'previous'| translate" type="success">
+    </dx-button>
+    <dx-button stylingMode="contained" (onClick)="nextOrSubmitForm(selectedTabIndex)"
+      [text]="(selectedTabIndex==3 ? 'submit' : 'next')| translate " type="default">
+    </dx-button>
+  </div>
+</ion-content>
+
+<ion-footer [translucent]="true">
+  <ion-toolbar>
+    <div class="d-flex justify-content-center btn-group" role="group" aria-label="Basic example">
+      <button (click)="firstID()" type="button" [disabled]="activePageID == 1 ? true:false"
+        class="mx-1 d-flex btn btn-secondary">
+        <fa-icon icon="backward"></fa-icon>
+        <fa-icon icon="backward"></fa-icon>
+      </button>
+      <button (click)="previousID()" [disabled]="activePageID == 1 ? true:false" type="button"
+        class="mx-1 btn btn-secondary">
+        <fa-icon icon="backward"></fa-icon>
+      </button>
+      <div class="btn btn-secondary">
+        {{activePageID}} / {{totalCount}}
+      </div>
+      <button (click)="nextID()" [disabled]="totalCount == activePageID ? true:false" type="button"
+        class="mx-1 btn btn-secondary">
+        <fa-icon icon="forward"></fa-icon>
+      </button>
+      <button (click)="lastID()" [disabled]="totalCount == activePageID ? true:false" type="button"
+        class="mx-1 d-flex btn btn-secondary">
+        <fa-icon icon="forward"></fa-icon>
+        <fa-icon icon="forward"></fa-icon>
+      </button>
+    </div>
+  </ion-toolbar>
+</ion-footer>

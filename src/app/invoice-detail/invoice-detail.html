@@ -1,0 +1,153 @@
+<ion-header [translucent]="true" color="primary">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start" >
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>{{ 'Invoice Detail' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list >
+    
+ 
+      <ion-row>
+        <ion-col class="colBorder" size="5">
+          <ion-label position="stacked">Date</ion-label>
+          <ion-input type="date"></ion-input>
+        </ion-col>
+        <ion-col size="5" class="colBorder">
+          <ion-label position="stacked">Doc #</ion-label>
+          <ion-input type="text" ></ion-input>
+        </ion-col>
+      </ion-row>
+     
+   
+
+    <ion-row style="width: 100%">
+      <ion-col  size="5" style="width: 100%" class="colBorder">
+        <ion-label >Customer</ion-label>
+        <ion-select  interface="action-sheet" mode="ios" placeholder="Select Cutomer">
+          <ion-select-option value="apples">Naveed</ion-select-option>
+          <ion-select-option value="oranges">Abrahim</ion-select-option>
+          <ion-select-option value="bananas">Hussan</ion-select-option>
+        </ion-select>
+      </ion-col>
+      <ion-col size="5" style="width: 100%" class="colBorder">
+        <ion-label >Currency</ion-label>
+        <ion-select  interface="action-sheet" mode="ios" placeholder="Select Cutomer">
+          <ion-select-option value="apples">Naveed</ion-select-option>
+          <ion-select-option value="oranges">Abrahim</ion-select-option>
+          <ion-select-option value="bananas">Hussan</ion-select-option>
+        </ion-select>
+      </ion-col>
+    </ion-row>
+
+    <ion-row style="width: 100%">
+      <ion-col  size="5" style="width: 100%" class="colBorder">
+        <ion-label >Store</ion-label>
+        <ion-select  interface="action-sheet" mode="ios" placeholder="Select Cutomer">
+          <ion-select-option value="apples">Naveed</ion-select-option>
+          <ion-select-option value="oranges">Abrahim</ion-select-option>
+          <ion-select-option value="bananas">Hussan</ion-select-option>
+        </ion-select>
+      </ion-col>
+      <ion-col size="5" style="width: 100%" class="colBorder">
+        <ion-label >Note</ion-label>
+        <ion-input type="textarea" ></ion-input>
+      </ion-col>
+    </ion-row>
+
+
+   
+
+   
+  </ion-list>
+  <ion-card   class="container" color="success"  type="button">
+    <ion-grid >
+
+      <ion-row >
+        <ion-col size="3"> 
+          <h6>Invoice #</h6>
+          <p>2345</p>
+        </ion-col>
+        <ion-col size="4">
+          <h6>Invoice Total</h6>
+          <p>400</p>
+        </ion-col>
+        <ion-col size="2">
+          <h6>VAT</h6>
+          <p>34.3</p>
+        </ion-col>
+        <ion-col size="3">
+          <h6>Net Value</h6>
+          <p>5555</p>
+        </ion-col>
+
+      </ion-row>
+    </ion-grid>
+
+
+  </ion-card>
+  <ion-card>
+    <ion-grid>
+      <ion-row>
+        <ion-col size="2" class="ionCol">
+          <h6 class="hFZ">Item Code</h6>
+        </ion-col>
+        <ion-col size="3" class="ionCol">
+          <h6  class="hFZ">Item Name</h6>
+        </ion-col>
+        <ion-col size="2" class="ionCol">
+          <h6  class="hFZ">Qty</h6>
+        </ion-col>
+        <ion-col size="2" class="ionCol">
+          <h6  class="hFZ">Unit</h6>
+        </ion-col>
+        <ion-col size="2" class="ionCol">
+          <h6  class="hFZ">Price</h6>
+        </ion-col>
+        <ion-col size="1">
+        </ion-col>
+
+      </ion-row>
+    </ion-grid>
+    <ion-list *ngFor="let order of products">
+      <ion-grid>
+        <ion-row>
+          <ion-col size="2" >
+            <p>{{order.contractId}}</p>
+          </ion-col>
+          <ion-col size="3">
+            <p>{{order.eName}}</p>
+          </ion-col>
+          <ion-col size="2">
+            <p>{{order.qty}}</p>
+          </ion-col>
+          <ion-col size="2">
+            <p>{{order.unit}}</p>
+          </ion-col>
+          <ion-col size="2">
+            <p>{{getTotal(order.contractId)}}</p>
+          </ion-col>
+          <ion-col size="1">
+            <ion-icon color="danger" name="trash-outline"></ion-icon>
+          </ion-col>
+  
+        </ion-row>
+      </ion-grid>
+    </ion-list>
+  </ion-card>
+  <div >
+    <ion-fab  vertical="bottom" horizontal="end" >
+    <ion-fab-button (click)="openCart(null)" size="small">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+ 
+</div>
+
+</ion-content>
+
+
+

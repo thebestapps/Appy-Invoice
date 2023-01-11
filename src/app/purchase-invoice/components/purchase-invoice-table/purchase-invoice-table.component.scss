@@ -1,0 +1,32 @@
+ion-col {
+    border-bottom: solid 0.2px #7f7f7f;
+    color: #7f7f7f;
+}
+
+ion-col div:nth-of-type(2) {
+    color: #649ffb;
+}
+
+.plus-sign {
+    cursor: pointer;
+}
+
+* {
+    color: #7f7f7f;
+}
+
+.text-color-item{
+    color: #fff;
+}
+
+.header-bg{
+    background-color: #649ffb;
+}
+
+.sticky-header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 9;
+    right: 0;
+}

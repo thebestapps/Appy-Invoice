@@ -1,0 +1,34 @@
+export interface CompanyForm {
+    businessRegistrationNo: number;
+    companyNo: number;
+    aName: string;
+    eName: string;
+    telephone1: number;
+    address: string;
+    dateOfEstablishment: Date | string ;
+    telephone2: number;
+    officialEName: string;
+    officialAName: string;
+    eLocation: string;
+    aLocation: string;
+    isIncludeBranchName: boolean;
+    isShowHeaderInfoInReports: boolean;
+    purpose: string;
+    note: string;
+    appartmentNum: number;
+    street_Eng: string;
+    street_Arb: string;
+    district_Eng: string;
+    district_Arabic: string;
+    city_Eng: string;
+    city_Arb: string;
+    country_Eng: string;
+    country_Arb: string;
+    POBoxAdditionalNum: number;
+    POBox: number;
+    secondBusinessID: string;
+    secondBusinessIDType: string;
+    companyIconLocation: string;
+    companyIconLocationA4: string;
+    isDifferentLogoForA4: boolean;
+}

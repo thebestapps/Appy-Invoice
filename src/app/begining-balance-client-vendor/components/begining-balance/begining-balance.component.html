@@ -1,0 +1,68 @@
+<ion-content>
+  <div class="p-2 d-flex justify-content-between">
+    <dx-button stylingMode="contained" (onClick)="navigate()"
+      [text]="(isActiveId ? 'addNew' : 'goToRecords')  | translate" type="success" [width]="150">
+    </dx-button>
+    <div class="text-danger p-2" *ngIf="isActiveId" (click)="deleteBeginingBal()">
+      <fa-icon icon="trash"></fa-icon>
+    </div>
+  </div>
+  <ion-grid>
+    <ion-row [formGroup]="beginingForm">
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-number-box formControlName="transactionNo"
+          [placeholder]="'clientVendorBeginingBalance'+'.'+'transaction' | translate "></dx-number-box>
+      </ion-col>
+      <ion-col size="12" size-xs='12' size-sm="12" size-md="12" size-lg="12">
+        <ion-col size="12" size-xs='12' size-sm="12" size-md="4" size-lg="4">
+          <dx-select-box formControlName="clientVendorNo"
+            [placeholder]="'clientVendorBeginingBalance'+'.'+'clientVendor' | translate "
+            [items]="['Client','Vendor']"></dx-select-box>
+        </ion-col>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-text-box formControlName="aName"
+          [placeholder]="'clientVendorBeginingBalance'+'.'+'arabicName' | translate "></dx-text-box>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-text-box formControlName="eName"
+          [placeholder]="'clientVendorBeginingBalance'+'.'+'englishName' | translate "></dx-text-box>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-date-box formControlName="dateG" type="date"></dx-date-box>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-number-box formControlName="credit"
+          [placeholder]="'clientVendorBeginingBalance'+'.'+'credit' | translate "></dx-number-box>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-number-box formControlName="debit"
+          [placeholder]="'clientVendorBeginingBalance'+'.'+'debit' | translate "></dx-number-box>
+      </ion-col>
+      <ion-col size="12" size-xs='12' size-sm="12" size-md="12" size-lg="12">
+        <dx-text-area [height]="110" formControlName="note"
+          [placeholder]="'clientVendorBeginingBalance'+'.'+'note' | translate "></dx-text-area>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-number-box formControlName="paperBillNum"
+          [placeholder]="'clientVendorBeginingBalance'+'.'+'originalPaperBill#' | translate "></dx-number-box>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-number-box formControlName="invoiceVATID"
+          [placeholder]="'clientVendorBeginingBalance'+'.'+'VATID' | translate "></dx-number-box>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <div class="mt-auto">
+    <ion-toolbar>
+      <div class="px-2 d-flex justify-content-between">
+        <dx-button stylingMode="contained" [text]="(isActiveId ? 'cancel'  : 'reset' ) | translate" type="success"
+          (onClick)="cancelOrReset()" [width]="120">
+        </dx-button>
+        <dx-button stylingMode="contained" (onClick)="saveBeginingBalance()" [text]="'save' | translate " type="default"
+          [width]="120">
+        </dx-button>
+      </div>
+    </ion-toolbar>
+  </div>
+</ion-content>

@@ -1,0 +1,40 @@
+<ion-header [translucent]="true" color="white">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title class="justify-content-center ">{{ 'sideMenuList'+'.'+'list6' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+<div class="h-100 overflow-hidden">
+  <!-- <app-begining-balance (balanceDetails)="saveDetails($event)"></app-begining-balance> -->
+  <router-outlet></router-outlet>
+</div>
+
+<ion-footer [translucent]="true" *ngIf="isInfoPageActive">
+  <ion-toolbar>
+    <div class="d-flex justify-content-center btn-group" role="group" aria-label="Basic example">
+      <button type="button" [disabled]="activePageID == 1 ? true : false" (click)="firstID()"
+        class="mx-1 d-flex btn btn-secondary">
+        <fa-icon icon="backward"></fa-icon>
+        <fa-icon icon="backward"></fa-icon>
+      </button>
+      <button type="button" [disabled]="activePageID == 1 ? true : false" class="mx-1 btn btn-secondary"
+        (click)="previousID()">
+        <fa-icon icon="backward"></fa-icon>
+      </button>
+      <div class="btn btn-secondary">
+        {{activePageID}} / {{totalCount}}
+      </div>
+      <button type="button" [disabled]="totalCount == activePageID ? true : false" class="mx-1 btn btn-secondary"
+        (click)="nextID()">
+        <fa-icon icon="forward"></fa-icon>
+      </button>
+      <button type="button" [disabled]="totalCount == activePageID ? true : false" (click)="lastID()"
+        class="mx-1 d-flex btn btn-secondary">
+        <fa-icon icon="forward"></fa-icon>
+        <fa-icon icon="forward"></fa-icon>
+      </button>
+    </div>
+  </ion-toolbar>
+</ion-footer>

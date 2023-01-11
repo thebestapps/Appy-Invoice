@@ -1,0 +1,77 @@
+<ion-header [translucent]="true" color="primary">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start" >
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>{{ 'Invoices' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+<ion-list [inset]="true">
+  <ion-row>
+    <ion-col class="colBorder" size="5">
+      <ion-label position="stacked">From</ion-label>
+      <ion-input type="date"></ion-input>
+    </ion-col>
+    <ion-col size="5" class="colBorder">
+      <ion-label position="stacked"> To</ion-label>
+      <ion-input type="date" ></ion-input>
+    </ion-col>
+  </ion-row>
+  <ion-row style="width: 100%">
+    <ion-col  size="11" style="width: 100%" class="colBorder">
+      <ion-label >Customer</ion-label>
+      <ion-select  interface="action-sheet" mode="ios" placeholder="Select Cutomer">
+        <ion-select-option value="apples">Naveed</ion-select-option>
+        <ion-select-option value="oranges">Abrahim</ion-select-option>
+        <ion-select-option value="bananas">Hussan</ion-select-option>
+      </ion-select>
+    </ion-col>
+   
+  </ion-row>
+
+</ion-list>
+<ion-item color="success">
+  <ion-grid >
+    <ion-row >
+      <ion-col>
+        <p>Invoice #</p>
+      </ion-col>
+      <ion-col>
+       <p>Customer </p>
+      </ion-col>
+      <ion-col>
+        <p>Date</p>
+      </ion-col>
+      <ion-col>
+        <p>Price</p>
+      </ion-col>
+
+    </ion-row>
+  </ion-grid>
+</ion-item>
+    <ion-item *ngFor="let invoice of invoices" detail="true">
+      <ion-grid (click)="gotToInvoice(invoice.contractId)">
+        <ion-row >
+          <ion-col>
+            <p>{{invoice.contractId}}</p>
+          </ion-col>
+          <ion-col>
+            <p>{{invoice.eName}}</p>
+          </ion-col>
+          <ion-col>
+            <p>{{invoice.aName}}</p>
+          </ion-col>
+          <ion-col>
+            <p>{{getTotal(invoice.contractId)}}</p>
+          </ion-col>
+
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+
+
+</ion-content>
+
+

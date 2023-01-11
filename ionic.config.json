@@ -1,0 +1,7 @@
+{
+  "name": "pos11",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

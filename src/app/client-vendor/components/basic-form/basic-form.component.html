@@ -1,0 +1,34 @@
+<ion-grid>
+  <ion-row [formGroup]="basicForm">
+    <ion-col size="12" size-xs='12' size-sm="12" size-md="4" size-lg="4">
+      <dx-select-box formControlName="typeOfClientOrVendor"
+        [placeholder]="'clientVendor'+'.'+'typeOfClientOrVendorOrBoth' | translate"
+        [items]="['Client','Vendor','Both']"></dx-select-box>
+    </ion-col>
+    <ion-col size="12" size-xs='12' size-sm="12" size-md="4" size-lg="4">
+      <dx-number-box formControlName="clientVendorNo"
+        [placeholder]="'clientVendor'+'.'+'clientOrVendor' | translate"></dx-number-box>
+    </ion-col>
+    <ion-col size="12" size-xs='12' size-sm="12" size-md="4" size-lg="4">
+      <dx-number-box formControlName="userNumber"
+        [placeholder]="'clientVendor'+'.'+'customer' | translate"></dx-number-box>
+    </ion-col>
+    <ion-col size="12" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-text-box formControlName="eName" [placeholder]="'clientVendor'+'.'+'englishName' | translate"></dx-text-box>
+    </ion-col>
+    <ion-col size="12" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-text-box formControlName="aName" [placeholder]="'clientVendor'+'.'+'arabicName' | translate"></dx-text-box>
+    </ion-col>
+    <ion-col size="12" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-text-area [height]="90" formControlName="eDescription"
+        [placeholder]="'clientVendor'+'.'+'engDescription' | translate"></dx-text-area>
+    </ion-col>
+    <ion-col size="12" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+      <dx-text-area [height]="90" formControlName="aDescription"
+        [placeholder]="'clientVendor'+'.'+'arbDescription' | translate"></dx-text-area>
+    </ion-col>
+    <ion-col size="12" size-xs='12' size-sm="12" size-md="4" size-lg="4">
+      <dx-number-box formControlName="VATID" [placeholder]="'clientVendor'+'.'+'VATID' | translate"></dx-number-box>
+    </ion-col>
+  </ion-row>
+</ion-grid>

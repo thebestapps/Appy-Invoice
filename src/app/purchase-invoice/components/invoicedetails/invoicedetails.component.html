@@ -1,0 +1,72 @@
+<ion-content>
+  <ion-card>
+    <div class="d-flex justify-content-between header-bg p-2">
+      <h5 >New Items</h5>
+    </div>
+    <ion-grid>
+      <ion-row [formGroup]="itemForm">
+        <ion-col size="4" size-xs='4' size-sm="4" size-md="4" size-lg="4">
+          <dx-text-box #itemNo formControlName="itemNo"
+            [placeholder]="'purchaseInvoice'+'.'+'itemNo' | translate"></dx-text-box>
+          <small class="text-danger" *ngIf="isErrorMsg">Invalid Barcode</small>
+        </ion-col>
+        <ion-col size="4" size-xs='4' size-sm="4" size-md="4" size-lg="4">
+          <dx-text-box formControlName="aName" [placeholder]="'purchaseInvoice'+'.'+'aName' | translate"></dx-text-box>
+        </ion-col>
+        <ion-col size="4" size-xs='4' size-sm="4" size-md="4" size-lg="4">
+          <dx-text-box formControlName="eName" [placeholder]="'purchaseInvoice'+'.'+'eName' | translate"></dx-text-box>
+        </ion-col>
+        <ion-col size="12" size-xs='12' size-sm="12" size-md="4" size-lg="4">
+          <dx-number-box formControlName="quantity"
+            [placeholder]="'purchaseInvoice'+'.'+'quantity' | translate"></dx-number-box>
+        </ion-col>
+        <ion-col size="12" size-xs='12' size-sm="12" size-md="4" size-lg="4">
+          <dx-text-box formControlName="unitNo"
+            [placeholder]="'purchaseInvoice'+'.'+'unitNo' | translate"></dx-text-box>
+        </ion-col>
+        <ion-col size="12" size-xs='12' size-sm="12" size-md="4" size-lg="4">
+          <dx-number-box formControlName="price"
+            [placeholder]="'purchaseInvoice'+'.'+'price' | translate"></dx-number-box>
+        </ion-col>
+        <ion-col size="4" size-xs='4' size-sm="4" size-md="4" size-lg="4">
+          <dx-number-box formControlName="discountPercent" [(format)]="discountFormat"
+            [placeholder]="'purchaseInvoice'+'.'+'discountPercent' | translate"></dx-number-box>
+        </ion-col>
+        <ion-col class="d-flex justify-content-center align-items-center" size="1" size-xs='1' size-sm="1" size-md="1"
+          size-lg="1">=>
+        </ion-col>
+        <ion-col size="7" size-xs='7' size-sm="7" size-md="7" size-lg="7">
+          <dx-number-box formControlName="discount"
+            [placeholder]="'purchaseInvoice'+'.'+'discount' | translate"></dx-number-box>
+        </ion-col>
+        <ion-col size="4" size-xs='4' size-sm="4" size-md="4" size-lg="4">
+          <dx-number-box formControlName="taxRate1_total"
+            [placeholder]="'purchaseInvoice'+'.'+'taxRate1_total' | translate"></dx-number-box>
+        </ion-col>
+        <ion-col size="4" size-xs='4' size-sm="4" size-md="4" size-lg="4">
+          <dx-number-box formControlName="taxRate1_Percentage" [(format)]="discountFormat"
+            [placeholder]="'purchaseInvoice'+'.'+'taxRate1_Percentage' | translate"></dx-number-box>
+        </ion-col>
+        <ion-col size="4" size-xs='4' size-sm="4" size-md="4" size-lg="4">
+          <dx-number-box formControlName="totalPlusTax"
+            [placeholder]="'purchaseInvoice'+'.'+'totalPlusTax' | translate"></dx-number-box>
+        </ion-col>
+        <ion-col size="12" size-xs='12' size-sm="12" size-md="4" size-lg="4">
+          <dx-number-box formControlName="total"
+            [placeholder]="'purchaseInvoice'+'.'+'total' | translate"></dx-number-box>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-card>
+</ion-content>
+<ion-footer [translucent]="true">
+  <ion-toolbar>
+    <div class="d-flex justify-content-between flex-shrink-0 col-12 col-sm-12 col-md-3 m-1 w-100">
+      <dx-button stylingMode="contained" [text]="'back' | translate" type="danger" [width]="120">
+      </dx-button>
+      <dx-button stylingMode="contained" class="mx-2" (onClick)="submitInvoiceBuyDetails()" type="submit"
+        [text]="'submit' | translate" type="default" [width]="120">
+      </dx-button>
+    </div>
+  </ion-toolbar>
+</ion-footer>

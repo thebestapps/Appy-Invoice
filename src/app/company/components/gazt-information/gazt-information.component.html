@@ -1,0 +1,80 @@
+<ion-content>
+  <ion-grid>
+    <ion-row [formGroup]="gaztInformation">
+      <ion-col size="12" size-xs='12' size-sm="12" size-md="12" size-lg="12">
+        <dx-number-box formControlName="appartmentNum"
+          [placeholder]="'companyModule'+'.'+'buildingNo' | translate"></dx-number-box>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-text-box formControlName="street_Eng"
+          [placeholder]="'companyModule'+'.'+'streetNameEnglish' | translate"></dx-text-box>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-text-box formControlName="street_Arb"
+          [placeholder]="'companyModule'+'.'+'streetNameArabic' | translate"></dx-text-box>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-text-box formControlName="district_Eng"
+          [placeholder]="'companyModule'+'.'+'districtEnglish' | translate"></dx-text-box>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-text-box formControlName="district_Arabic"
+          [placeholder]="'companyModule'+'.'+'districtArabic' | translate"></dx-text-box>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-text-box formControlName="city_Eng"
+          [placeholder]="'companyModule'+'.'+'cityEnglish' | translate"></dx-text-box>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-text-box formControlName="city_Arb"
+          [placeholder]="'companyModule'+'.'+'cityArabic' | translate"></dx-text-box>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-text-box formControlName="country_Eng"
+          [placeholder]="'companyModule'+'.'+'countryEnglish' | translate"></dx-text-box>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-text-box formControlName="country_Arb"
+          [placeholder]="'companyModule'+'.'+'countryArabic' | translate"></dx-text-box>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-number-box formControlName="POBoxAdditionalNum"
+          [placeholder]="'companyModule'+'.'+'additionalNo' | translate"></dx-number-box>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-text-box formControlName="POBox" [placeholder]="'companyModule'+'.'+'postalCode' | translate"></dx-text-box>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-text-box formControlName="secondBusinessID"
+          [placeholder]="'companyModule'+'.'+'secondBusinessId' | translate"></dx-text-box>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-select-box formControlName="secondBusinessIDType"
+          [placeholder]="'companyModule'+'.'+'secondBusinessType' | translate"
+          [items]="['Peice','Bar']"></dx-select-box>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-button stylingMode="contained" [text]="'companyModule'+'.'+'pcConfiguration' | translate" type="default" class="w-100">
+        </dx-button>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-text-box class='file-input-custom' formControlName="companyIconLocation"
+          [placeholder]="'companyModule'+'.'+'companyIconLocation80mm' | translate"></dx-text-box>
+        <input type="file" style="visibility: hidden;" accept="image/png, image/gif, image/jpeg"
+          (change)="iconChange($event,'companyIconLocation')" id="companyIconLocationID" name="myfile" />
+        <label class="file-input-btn text-secondary" for="companyIconLocationID">...</label>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-text-box class='file-input-custom' formControlName="companyIconLocationA4"
+          [placeholder]="'companyModule'+'.'+'companyIconLocationa4' | translate"></dx-text-box>
+        <input type="file" style="visibility: hidden;" accept="image/png, image/gif, image/jpeg"
+          (change)="iconChange($event,'companyIconLocationA4')" id="companyIconLocationA4ID" name="myfile" />
+        <label class="file-input-btn text-secondary" for="companyIconLocationA4ID">...</label>
+      </ion-col>
+      <ion-col size="6" size-xs='12' size-sm="12" size-md="6" size-lg="6">
+        <dx-check-box class="mx-1" formControlName="isDifferentLogoForA4"></dx-check-box>
+        <span>{{'companyModule'+'.'+'useDiffLogoA4' | translate}}</span>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

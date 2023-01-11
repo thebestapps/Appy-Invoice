@@ -1,0 +1,48 @@
+<ion-content>
+  <ion-grid>
+    <ion-row [formGroup]="invoiceForm">
+      <ion-col size="6" size-xs='6' size-sm="6" size-md="6" size-lg="6">
+        <dx-date-box [placeholder]="'purchaseInvoice'+'.'+'dateG' | translate" formControlName="dateG"
+          type="date"></dx-date-box>
+      </ion-col>
+      <ion-col size="6" size-xs='6' size-sm="6" size-md="6" size-lg="6">
+        <dx-text-box formControlName="userNumber"
+          [placeholder]="'purchaseInvoice'+'.'+'userNumber' | translate"></dx-text-box>
+      </ion-col>
+      <ion-col size="6" size-xs='6' size-sm="6" size-md="6" size-lg="6">
+        <dx-select-box formControlName="clientVendorNo"
+          [placeholder]="'purchaseInvoice'+'.'+'clientVendorNo' | translate"
+          [items]="['item 1','item 2']"></dx-select-box>
+        <!-- todo :- make table for dropdown -->
+      </ion-col>
+      <ion-col size="6" size-xs='6' size-sm="6" size-md="6" size-lg="6">
+        <dx-select-box formControlName="buildingNo" [placeholder]="'purchaseInvoice'+'.'+'buildingNo' | translate"
+          [items]="['item 1','item 2']"></dx-select-box>
+        <!-- todo :- make table for dropdown -->
+      </ion-col>
+      <ion-col size="12" size-xs='12' size-sm="12" size-md="12" size-lg="12">
+        <dx-text-area [height]="110" formControlName="note"
+          [placeholder]="'purchaseInvoice'+'.'+'note' | translate"></dx-text-area>
+      </ion-col>
+      <ion-col size="6" size-xs='6' size-sm="6" size-md="6" size-lg="6">
+        <h6>Invoice Total</h6> {{3500}}
+      </ion-col>
+      <ion-col size="6" size-xs='6' size-sm="6" size-md="6" size-lg="6">
+        <h6> Discount</h6> {{3500}}
+      </ion-col>
+      <ion-col size="6" size-xs='6' size-sm="6" size-md="6" size-lg="6">
+        <h6> VAT</h6> {{462}}
+      </ion-col>
+      <ion-col size="6" size-xs='6' size-sm="6" size-md="6" size-lg="6">
+        <h6>Invoice Net Value </h6> {{3762.00}}
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+ 
+  <app-purchase-invoice-table class="d-flex flex-column h-100 overflow-hidden"></app-purchase-invoice-table>
+  <!-- <div>
+    <h4>
+      Calculations
+    </h4>
+  </div> -->
+</ion-content>

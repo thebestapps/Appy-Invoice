@@ -6,7 +6,6 @@ import { TranslateService } from '@ngx-translate/core'; // add this
 // import { SplashScreen } from '@ionic-native/splash-screen/ngx';
 // import { StatusBar } from '@ionic-native/status-bar/ngx';
 
-
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
@@ -19,12 +18,14 @@ export class AppComponent {
   public appPages = [
     { title: 'list1', url: '/home' },
     { title: 'list2', url: '/sale-invoice' },
-    { title: 'list3', url: '/sale' },
-    { title: 'list4', url: 'product' },
-    { title: 'list5', url: 'company' },
-    { title: 'list6', url: 'client-vendor-begining-balance' },
-    { title: 'list7', url: 'client-vendor' },
-    { title: 'list8', url: 'purchase-invoice' }
+    // { title: 'list3', url: '/sale' },
+    { title: 'list3', url: 'product' },
+    { title: 'list4', url: 'company' },
+    { title: 'list5', url: 'client-vendor-begining-balance' },
+    { title: 'list6', url: 'client-vendor' },
+    { title: 'list7', url: 'purchase-invoice' },
+    { title: 'list8', url: 'person-user-entry' },
+    { title: 'list9', url: 'building-store' },
   ];
 
   constructor(
@@ -32,8 +33,9 @@ export class AppComponent {
     private sqlite: SQLiteService,
     // private splashScreen: SplashScreen,
     // private statusBar: StatusBar,
-    private translate: TranslateService) {
-    this.initializeApp()
+    private translate: TranslateService
+  ) {
+    this.initializeApp();
     this.translate.use('en');
   }
 

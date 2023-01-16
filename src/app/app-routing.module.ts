@@ -47,6 +47,14 @@ const routes: Routes = [
     path: 'purchase-invoice',
     loadChildren: () => import('./purchase-invoice/purchase-invoice.module').then(m => m.PurchaseInvoiceModule)
   },
+  {
+    path: 'person-user-entry',
+    loadChildren: () => import('./person-user-entry/person-user-entry.module').then( m => m.PersonUserEntryPageModule)
+  },
+  {
+    path: 'building-store',
+    loadChildren: () => import('./building-store/building-store/building-store.module').then( m => m.BuildingStorePageModule)
+  },
 ];
 
 @NgModule({

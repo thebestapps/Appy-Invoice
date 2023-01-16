@@ -46,6 +46,11 @@
 
 @import '../src/assets/scss/utilities/index';
 
+
+
+@import 'ag-grid-community/styles/ag-grid.css';
+@import 'ag-grid-community/styles/ag-theme-alpine.css';
+
 html,
 body {
   height: 100%;

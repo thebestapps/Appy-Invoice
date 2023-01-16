@@ -36,6 +36,7 @@
     "@ionic/angular": "^6.1.9",
     "@ngx-translate/core": "^14.0.0",
     "@ngx-translate/http-loader": "^7.0.0",
+    "ag-grid-angular": "^29.0.0",
     "animate.css": "^4.1.1",
     "bootstrap": "^5.2.3",
     "cordova-plugin-filepath": "^1.6.0",

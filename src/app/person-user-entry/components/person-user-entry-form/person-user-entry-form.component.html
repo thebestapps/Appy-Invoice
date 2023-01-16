@@ -1,0 +1,108 @@
+<ion-content>
+  <div class="p-2 d-flex justify-content-between">
+    <dx-button
+      stylingMode="contained"
+      (onClick)="navigate()"
+      [text]="(isActiveId ? 'addNew' : 'goToRecords') | translate"
+      type="success"
+      [width]="150"
+    >
+    </dx-button>
+    <div
+      class="text-danger p-2"
+      *ngIf="isActiveId"
+      (click)="deleteBeginingBal()"
+    >
+      <fa-icon icon="trash"></fa-icon>
+    </div>
+  </div>
+  <ion-grid>
+    <ion-row [formGroup]="beginingForm">
+      <ion-col size="6" size-xs="12" size-sm="12" size-md="6" size-lg="6">
+        <dx-text-box
+          formControlName="user_number"
+          [placeholder]="'personUserEntryForm' + '.' + 'userNumber' | translate"
+        ></dx-text-box>
+      </ion-col>
+      <ion-col size="12" size-xs="12" size-sm="12" size-md="6" size-lg="6">
+        <!-- <ion-col size="12" size-xs="12" size-sm="12" size-md="4" size-lg="4"> -->
+        <dx-text-box
+          formControlName="person_no"
+          [placeholder]="'personUserEntryForm' + '.' + 'personNo' | translate"
+        ></dx-text-box>
+        <!-- </ion-col> -->
+      </ion-col>
+      <ion-col size="6" size-xs="12" size-sm="12" size-md="6" size-lg="6">
+        <dx-text-box
+          formControlName="aName"
+          [placeholder]="'personUserEntryForm' + '.' + 'arabicName' | translate"
+        ></dx-text-box>
+      </ion-col>
+      <ion-col size="6" size-xs="12" size-sm="12" size-md="6" size-lg="6">
+        <dx-text-box
+          formControlName="eName"
+          [placeholder]="
+            'personUserEntryForm' + '.' + 'englishName' | translate
+          "
+        ></dx-text-box>
+      </ion-col>
+      <ion-col size="6" size-xs="12" size-sm="12" size-md="6" size-lg="6">
+        <dx-check-box class="mx-1"></dx-check-box>
+        <span>{{
+          "personUserEntryForm" + "." + "Admininstrator" | translate
+        }}</span>
+      </ion-col>
+      <ion-col size="6" size-xs="12" size-sm="12" size-md="6" size-lg="6">
+        <dx-number-box
+          formControlName="login"
+          [placeholder]="'personUserEntryForm' + '.' + 'Login' | translate"
+        ></dx-number-box>
+      </ion-col>
+      <ion-col size="6" size-xs="12" size-sm="12" size-md="6" size-lg="6">
+        <dx-button
+          stylingMode="contained"
+          [text]="(isActiveId ? 'addNew' : 'changePassword') | translate"
+          type="success"
+          [width]="150"
+        >
+        </dx-button>
+      </ion-col>
+      <ion-col size="6" size-xs="12" size-sm="12" size-md="6" size-lg="6">
+        <dx-number-box
+          formControlName="contact1"
+          [placeholder]="'personUserEntryForm' + '.' + 'contact1' | translate"
+        ></dx-number-box>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <div class="mt-auto">
+    <ion-toolbar>
+      <div class="px-2 d-flex justify-content-between">
+        <dx-button
+          stylingMode="contained"
+          [text]="(isActiveId ? 'cancel' : 'reset') | translate"
+          type="success"
+          (onClick)="cancelOrReset()"
+          [width]="120"
+        >
+        </dx-button>
+        <dx-button
+          stylingMode="contained"
+          (onClick)="saveBeginingBalance()"
+          [text]="'save' | translate"
+          type="default"
+          [width]="120"
+        >
+        </dx-button>
+      </div>
+    </ion-toolbar>
+  </div>
+  <ion-grid>
+    <ag-grid-angular
+      class="ag-theme-alpine"
+      [rowData]="rowData"
+      [columnDefs]="columnDefs"
+    >
+    </ag-grid-angular>
+  </ion-grid>
+</ion-content>

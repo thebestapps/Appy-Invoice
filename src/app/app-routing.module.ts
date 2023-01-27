@@ -53,7 +53,7 @@ const routes: Routes = [
   },
   {
     path: 'building-store',
-    loadChildren: () => import('./building-store/building-store/building-store.module').then( m => m.BuildingStorePageModule)
+    loadChildren: () => import('./building-store/building-store.module').then( m => m.BuildingStorePageModule)
   },
 ];
 

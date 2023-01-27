@@ -53,10 +53,10 @@
         }}</span>
       </ion-col>
       <ion-col size="6" size-xs="12" size-sm="12" size-md="6" size-lg="6">
-        <dx-number-box
+        <dx-text-box
           formControlName="login"
           [placeholder]="'personUserEntryForm' + '.' + 'Login' | translate"
-        ></dx-number-box>
+        ></dx-text-box>
       </ion-col>
       <ion-col size="6" size-xs="12" size-sm="12" size-md="6" size-lg="6">
         <dx-button
@@ -88,7 +88,7 @@
         </dx-button>
         <dx-button
           stylingMode="contained"
-          (onClick)="saveBeginingBalance()"
+          (onClick)="nextOrSubmitForm()"
           [text]="'save' | translate"
           type="default"
           [width]="120"

@@ -23,7 +23,7 @@ export class DbService {
       let isConnection = await this.sqlite.isConnection(databaseName);
       if (isConnection.result) {
         let db = await this.sqlite.retrieveConnection(databaseName);
-        // console.log((await db.getTableList()).values)
+        console.log((await db.getTableList()).values)
         return await callback(db);
       }
       else {

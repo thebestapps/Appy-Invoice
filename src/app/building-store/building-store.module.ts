@@ -22,8 +22,8 @@ import { BuildingStorePageRoutingModule } from './building-store-routing.module'
 
 import { BuildingStoreComponent } from './building-store.component';
 import { ClientVendorcommunicationService } from 'src/app/client-vendor/services/client-vendorcommunication.service';
-import { ApiClientVendorService } from 'src/app/client-vendor/services/api-client-vendor.service';
 import { BuildingStoreFormComponent } from './components/building-store-form/building-store-form.component';
+import { ApiBuildingStoreService } from './services/api-building-store.service';
 
 @NgModule({
   imports: [
@@ -47,6 +47,6 @@ import { BuildingStoreFormComponent } from './components/building-store-form/bui
     TranslateModule,
   ],
   declarations: [BuildingStoreComponent,BuildingStoreFormComponent],
-  providers: [ApiClientVendorService, ClientVendorcommunicationService],
+  providers: [ApiBuildingStoreService, ClientVendorcommunicationService],
 })
 export class BuildingStorePageModule {}

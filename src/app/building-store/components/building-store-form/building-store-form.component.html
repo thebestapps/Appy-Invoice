@@ -20,16 +20,16 @@
     <ion-row [formGroup]="beginingForm">
       <ion-col size="6" size-xs="12" size-sm="12" size-md="6" size-lg="6">
         <dx-text-box
-          formControlName="user_number"
+          formControlName="userNumber"
           [placeholder]="'buildingStoreForm' + '.' + 'userNumber' | translate"
         ></dx-text-box>
       </ion-col>
-      <ion-col size="12" size-xs="12" size-sm="12" size-md="6" size-lg="6">
-        <dx-text-box
-          formControlName="building_no"
+      <!-- <ion-col size="12" size-xs="12" size-sm="12" size-md="6" size-lg="6">
+        <dx-number-box
+          formControlName="buildingNo"
           [placeholder]="'buildingStoreForm' + '.' + 'buildingNo' | translate"
-        ></dx-text-box>
-      </ion-col>
+        ></dx-number-box>
+      </ion-col> -->
       <ion-col size="6" size-xs="12" size-sm="12" size-md="6" size-lg="6">
         <dx-text-box
           formControlName="aName"
@@ -44,7 +44,7 @@
       </ion-col>
       <ion-col size="6" size-xs="12" size-sm="12" size-md="6" size-lg="6">
         <dx-text-box
-          formControlName="eng_description"
+          formControlName="eDescription"
           [placeholder]="
             'buildingStoreForm' + '.' + 'engDescription' | translate
           "
@@ -52,17 +52,17 @@
       </ion-col>
       <ion-col size="6" size-xs="12" size-sm="12" size-md="6" size-lg="6">
         <dx-text-box
-          formControlName="arb_description"
+          formControlName="aDescription"
           [placeholder]="
             'buildingStoreForm' + '.' + 'arbDescription' | translate
           "
         ></dx-text-box>
       </ion-col>
       <ion-col size="6" size-xs="12" size-sm="12" size-md="6" size-lg="6">
-        <dx-text-box
-          formControlName="file_no"
+        <dx-number-box
+          formControlName="fileNo"
           [placeholder]="'buildingStoreForm' + '.' + 'fileNo' | translate"
-        ></dx-text-box>
+        ></dx-number-box>
       </ion-col>
       <ion-col size="6" size-xs="12" size-sm="12" size-md="6" size-lg="6">
         <dx-text-box
@@ -91,7 +91,7 @@
         </dx-button>
         <dx-button
           stylingMode="contained"
-          (onClick)="saveBeginingBalance()"
+          (onClick)="nextOrSubmitForm()"
           [text]="'save' | translate"
           type="default"
           [width]="120"

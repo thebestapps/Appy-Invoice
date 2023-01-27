@@ -5,7 +5,7 @@ import { SQLiteService } from './services/sqlite.service';
 import { TranslateService } from '@ngx-translate/core'; // add this
 // import { SplashScreen } from '@ionic-native/splash-screen/ngx';
 // import { StatusBar } from '@ionic-native/status-bar/ngx';
-
+import "reflect-metadata"
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',

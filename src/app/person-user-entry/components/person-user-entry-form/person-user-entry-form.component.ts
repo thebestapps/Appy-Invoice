@@ -4,6 +4,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { BeginingBalance } from 'src/app/begining-balance-client-vendor/models/beginingBalance-model';
 import { BalanceCommunicationService } from 'src/app/begining-balance-client-vendor/services/balance-communication.service';
+import { UserEntry } from '../../models/user-entry.model';
+import { ApiUserEntryService } from '../../services/api-user-entry.service';
 // import { BeginingBalance } from '../../models/beginingBalance-model';
 // import { BalanceCommunicationService } from '../../services/balance-communication.service';
 @Component({
@@ -16,11 +18,65 @@ export class PersonUserEntryFormComponent implements OnInit {
   isActiveId: boolean;
   currentID: number;
   btnName: string;
+  totalCount: any;
+
+  columnDefs = [
+    { field: 'UserNumber' },
+    { field: 'aName' },
+    { field: 'eName' },
+    { field: 'Contact1' },
+    { field: 'User' },
+    { field: 'Login' },
+  ];
+
+  rowData = [
+    {
+      UserNumber: 1,
+      aName: 'Celica',
+      eName: 35000,
+      Contact1: '46675654',
+      User: 'Celica',
+      Login: 'user',
+    },
+    {
+      UserNumber: 2,
+      aName: 'Celica',
+      eName: 35000,
+      Contact1: '65746364',
+      User: 'Celica',
+      Login: 'user',
+    },
+    {
+      UserNumber: 3,
+      aName: 'Celica',
+      eName: 35000,
+      Contact1: '46675654',
+      User: 'Celica',
+      Login: 'admin',
+    },
+    {
+      UserNumber: 4,
+      aName: 'Celica',
+      eName: 35000,
+      Contact1: '4564563',
+      User: 'Celica',
+      Login: 'user',
+    },
+    {
+      UserNumber: 5,
+      aName: 'Celica',
+      eName: 35000,
+      Contact1: '45354554',
+      User: 'Celica',
+      Login: 'text1',
+    },
+  ];
 
   constructor(
     private fb: FormBuilder,
     private translate: TranslateService,
     private service: BalanceCommunicationService,
+    private service_: ApiUserEntryService,
     private router: ActivatedRoute,
     private route: Router
   ) {}
@@ -107,55 +163,43 @@ export class PersonUserEntryFormComponent implements OnInit {
     this.service.sendDeleteID(this.currentID);
   }
 
-  columnDefs = [
-    { field: 'UserNumber' },
-    { field: 'aName' },
-    { field: 'eName' },
-    { field: 'Contact1' },
-    { field: 'User' },
-    { field: 'Login' },
-  ];
+  nextOrSubmitForm() {
+    let finalValue: UserEntry;
+    const finalGAZTValue = this.beginingForm.value;
+    finalValue = {
+      ...finalGAZTValue,
+    };
+    if (finalValue.personNo) {
+      this.updateUserEntry_(finalValue, true);
+    } else {
+      this.saveUserEntry(finalValue, true);
+    }
+  }
 
-  rowData = [
-    {
-      UserNumber: 1,
-      aName: 'Celica',
-      eName: 35000,
-      Contact1: '46675654',
-      User: 'Celica',
-      Login: 'user',
-    },
-    {
-      UserNumber: 2,
-      aName: 'Celica',
-      eName: 35000,
-      Contact1: '65746364',
-      User: 'Celica',
-      Login: 'user',
-    },
-    {
-      UserNumber: 3,
-      aName: 'Celica',
-      eName: 35000,
-      Contact1: '46675654',
-      User: 'Celica',
-      Login: 'admin',
-    },
-    {
-      UserNumber: 4,
-      aName: 'Celica',
-      eName: 35000,
-      Contact1: '4564563',
-      User: 'Celica',
-      Login: 'user',
-    },
-    {
-      UserNumber: 5,
-      aName: 'Celica',
-      eName: 35000,
-      Contact1: '45354554',
-      User: 'Celica',
-      Login: 'text1',
-    },
-  ];
+  saveUserEntry(value: UserEntry, toNavigate: boolean = false) {
+    this.service_.createUserEntry(value).then((res) => {
+      if (toNavigate) {
+        // this.getTotalCount();
+        // this.navigateToURL(res.lastId);
+        value.personNo = res.lastId;
+        // this.patchDataToForm(value);
+      }
+    });
+  }
+
+  updateUserEntry_(value: UserEntry, toNavigate: boolean = false) {
+    this.service_.updateUserEntry(value).then((res) => {
+      if (toNavigate) {
+        this.getTotalCount();
+        // this.navigateToURL(res.clientVendorNo);
+        // this.patchDataToForm(res);
+      }
+    });
+  }
+
+  getTotalCount() {
+    this.service_.getTotalCount().then((res) => {
+      this.totalCount = Object.values(res[0])[0];
+    });
+  }
 }

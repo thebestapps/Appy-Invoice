@@ -1,6 +1,3 @@
 {
-    "databaseList" : [
-      "products.db",
-      "YOUR_DB2.db"
-    ]
-  }
+  "databaseList": ["products.db", "YOUR_DB2.db", "StoreDB_502"]
+}

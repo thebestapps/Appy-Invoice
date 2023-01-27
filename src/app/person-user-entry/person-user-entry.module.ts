@@ -19,11 +19,11 @@ import {
   DxTextBoxModule,
 } from 'devextreme-angular';
 import { ClientVendorcommunicationService } from '../client-vendor/services/client-vendorcommunication.service';
-import { ApiClientVendorService } from '../client-vendor/services/api-client-vendor.service';
 import { PersonUserEntryFormComponent } from './components/person-user-entry-form/person-user-entry-form.component';
 import { PersonUserEntryPageRoutingModule } from './person-user-entry-routing.module';
 import { PersonUserEntryComponent } from './person-user-entry.component';
 import { AgGridModule } from 'ag-grid-angular';
+import { ApiUserEntryService } from './services/api-user-entry.service';
 @NgModule({
   imports: [
     CommonModule,
@@ -48,7 +48,6 @@ import { AgGridModule } from 'ag-grid-angular';
     AgGridModule,
   ],
   declarations: [PersonUserEntryComponent, PersonUserEntryFormComponent],
-  providers: [ApiClientVendorService, ClientVendorcommunicationService],
+  providers: [ApiUserEntryService, ClientVendorcommunicationService],
 })
-export class PersonUserEntryPageModule {
-}
+export class PersonUserEntryPageModule {}
